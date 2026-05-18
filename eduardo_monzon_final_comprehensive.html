@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduardo Monzon | Comp II Final Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        :root {
+            --ptech-navy: #102738;
+            --ptech-green: #28b34b;
+            --ptech-red: #cb2028;
+            --ptech-blue: #3e6ab3;
+            --bg-white: #ffffff;
+            --bg-off-white: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-brand img { height: 40px; }
+
+        .nav-brand span {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--ptech-navy);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--ptech-navy); }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 80% 20%, rgba(40, 179, 75, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(62, 106, 179, 0.05) 0%, transparent 50%);
+            padding: 0 5%;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--bg-off-white);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--ptech-green);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 10vw, 6.5rem);
+            font-weight: 800;
+            line-height: 1;
+            color: var(--ptech-navy);
+            margin-bottom: 2rem;
+            letter-spacing: -3px;
+        }
+
+        .hero h1 span { color: var(--ptech-blue); }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 120px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--ptech-green);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            color: var(--ptech-navy);
+            margin-bottom: 4rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        /* --- Content Blocks --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            margin-bottom: 100px;
+        }
+
+        .text-block p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+        }
+
+        .text-block p span {
+            color: var(--ptech-green);
+            font-weight: 700;
+        }
+
+        .image-block {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .image-block img {
+            width: 100%;
+            display: block;
+            transition: 1s;
+        }
+
+        /* --- Detailed Cards --- */
+        .detail-card {
+            background: var(--bg-off-white);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 60px;
+            margin-bottom: 40px;
+            transition: 0.5s;
+        }
+
+        .detail-card:hover {
+            background: #fff;
+            border-color: var(--ptech-green);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .detail-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--ptech-navy);
+        }
+
+        .detail-card h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--ptech-blue);
+            margin-bottom: 1rem;
+        }
+
+        .detail-card p {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-card ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .detail-card li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .detail-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--ptech-green);
+            font-weight: 800;
+        }
+
+        /* --- Stats --- */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .stat-item {
+            background: var(--bg-off-white);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-val {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--ptech-navy);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--ptech-green);
+            font-weight: 700;
+        }
+
+        /* --- Grade Section --- */
+        .grade-section {
+            background: var(--ptech-navy);
+            color: #fff;
+            padding: 100px 5%;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            margin-top: 100px;
+        }
+
+        .grade-circle {
+            width: 200px;
+            height: 200px;
+            border: 8px solid var(--ptech-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .grade-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 100px 5% 50px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-logo { height: 50px; margin-bottom: 30px; }
+
+        @media (max-width: 992px) {
+            .content-grid { grid-template-columns: 1fr; gap: 50px; }
+            .grade-section { flex-direction: column; text-align: center; padding: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">
+            <img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_2/v1680705876/norwalkpsorg/j8fbytlgalnid09w1h0m/P-TECHNorwalk.png" alt="P-TECH Logo">
+            <span>EDUARDO MONZON</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">Reflection</a></li>
+            <li><a href="#projects">Evidence</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#assessment">Assessment</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <span class="hero-badge">End-of-Term Conference Portfolio</span>
+            <h1>Minds of Metal<br><span>Hearts of Code</span></h1>
+            <p>A comprehensive reflection on a semester of connecting AI ethics, literary analysis, and real-world data.</p>
+            <div style="margin-top: 3rem;">
+                <a href="#about" style="color: var(--ptech-navy); text-decoration: none; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px;">Begin the Conference <i class="fa-solid fa-arrow-down" style="margin-left: 10px;"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="content-grid">
+            <div class="text-block" data-aos="fade-right">
+                <span class="section-label">The Authentic Purpose</span>
+                <h2 class="section-title">Good Thinking Leads to Good Writing</h2>
+                <p>
+                    This semester, we went through a lot of AI, and I learned how to <span>connect ideas of it toward real-world examples</span>, more specifically in my Minds of Metal Paper.
+                </p>
+                <p>
+                    I understand the texts we read better now than at the start, and I can explain what they are saying in my own words. It's not just about hitting a word count anymore; it's about knowing that I have <span>great ideas and great thinking.</span>
+                </p>
+                <p>
+                    The biggest shift was learning that fiction is not just fiction. Asimov wrote about robots in 1950, and the same exact problems—systems following rules without understanding them—are real things happening right now in courts and hiring offices.
+                </p>
+            </div>
+            <div class="image-block" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=800&q=70" alt="Reflection">
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <span class="section-label">The Evidence</span>
+        <h2 class="section-title">Major Assignments</h2>
+
+        <div class="detail-card" data-aos="fade-up">
+            <h4>Final Submission</h4>
+            <h3>Minds of Metal, Hearts of Code</h3>
+            <p>
+                The most memorable thing I take away from this project is how I used "Liar!" and "The Evitable Conflict" to talk about real AI tools like COMPAS. I'm proudest of how I connected these stories to the real world.
+            </p>
+            <ul>
+                <li><strong>The Struggle:</strong> I sometimes struggled with the more difficult readings, but I still used the key ideas from them to shape my thinking.</li>
+                <li><strong>The Outcome:</strong> I learned how to handle more complex reading than I am used to and how to organize my texts better.</li>
+                <li><strong>Future Use:</strong> I plan on using the strategies I learned for organizing and revising my work in all my future classes.</li>
+            </ul>
+        </div>
+
+        <div class="detail-card" data-aos="fade-up">
+            <h4>Constructing the Other</h4>
+            <h3>R.U.R. & Modern Automation</h3>
+            <p>
+                Looking back at this project, I like how I was able to show the connection between the "disposable" robots in the play and how actual workers are treated today.
+            </p>
+            <ul>
+                <li><strong>The Process:</strong> I didn't just write once and turn it in. I revised my work and kept going back and editing it when I felt something was off.</li>
+                <li><strong>Self-Discovery:</strong> I learned that I can be a strong writer when I put in my actual effort and try to do everything 100%.</li>
+                <li><strong>Growth:</strong> You can see my growth when you compare my earlier writing to the final version of this project.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="process">
+        <span class="section-label">The Journey</span>
+        <h2 class="section-title">Process & Diligence</h2>
+        
+        <div class="content-grid">
+            <div class="text-block" data-aos="fade-right">
+                <h3>Reading Journals</h3>
+                <p>
+                    I did fall behind on less than half of the journals because I had a lot of work and AP studying for other classes. I mostly did the ones I finished to just get them done.
+                </p>
+                <p>
+                    However, when I did them, I used them to <span>process my thinking</span> and fully prepare for the next class. I learned most from completing the reading journals because they forced me to explain the texts in my own words.
+                </p>
+            </div>
+            <div class="text-block" data-aos="fade-left">
+                <h3>Composition Process</h3>
+                <p>
+                    For my bigger projects, I revised my work and kept going back and editing it when I felt something was off or didn't fit. I would replace sentences with better ones so my <span>argument could be clearer.</span>
+                </p>
+                <p>
+                    The difference between my earlier drafts and my final shows that I actually improved more in the process. I've learned that composition is iterative—it's about making it the best possible work that makes me proud.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="assessment">
+        <span class="section-label">Self-Assessment</span>
+        <h2 class="section-title">Rubric & Scores</h2>
+        
+        <div class="stats-container">
+            <div class="stat-item" data-aos="zoom-in">
+                <span class="stat-val">4</span>
+                <span class="stat-label">Overall Learning</span>
+            </div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
+                <span class="stat-val">4</span>
+                <span class="stat-label">Growth</span>
+            </div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
+                <span class="stat-val">3</span>
+                <span class="stat-label">Diligence</span>
+            </div>
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="300">
+                <span class="stat-val">4</span>
+                <span class="stat-label">Composition Process</span>
+            </div>
+        </div>
+
+        <div class="detail-card" style="margin-top: 40px;" data-aos="fade-up">
+            <h3>Evidence Justification</h3>
+            <p><strong>Discussion of Literature (4):</strong> I engaged a lot with I, Robot as it was built of many stories but more clear than others. I used specific stories to talk about real AI tools.</p>
+            <p><strong>Connection to Theory (4):</strong> I used key ideas from difficult readings to shape my thinking on AI and power, even when the texts were a challenge.</p>
+            <p><strong>Quality of Work (4):</strong> My best pieces show my real and actual effort to be a strong writer and do everything 100%.</p>
+        </div>
+
+        <div class="grade-section" data-aos="fade-up">
+            <div class="grade-circle">B+</div>
+            <div class="grade-info">
+                <h3>The Case for B+</h3>
+                <p>
+                    My work shows I can take a complex claim and support it with literary analysis and real-world data. While consistency was a challenge due to AP studying and other workloads, the depth of my final projects represents a high level of academic achievement. I am walking away having mastered the skills and content I need to excel.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_2/v1680705876/norwalkpsorg/j8fbytlgalnid09w1h0m/P-TECHNorwalk.png" alt="P-TECH Logo" class="footer-logo">
+        <p style="font-size: 0.8rem; letter-spacing: 2px; color: var(--text-muted); font-weight: 700;">EDUARDO MONZON // P-TECH NORWALK // 2025-2026</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
